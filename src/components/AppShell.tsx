@@ -10,12 +10,9 @@ export default function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       {!splashDone && <SplashScreen onDone={() => setSplashDone(true)} />}
-      <div
-        style={{
-          opacity: splashDone ? 1 : 0,
-          transition: 'opacity 0.3s ease',
-        }}
-      >
+      {/* Always render children so useEffect/router calls inside pages work
+          during the splash. Visibility is controlled by opacity only. */}
+      <div style={{ opacity: splashDone ? 1 : 0, transition: 'opacity 0.3s ease' }}>
         {children}
         <ThemeSwitcher />
       </div>

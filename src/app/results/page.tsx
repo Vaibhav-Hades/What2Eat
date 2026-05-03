@@ -137,12 +137,13 @@ export default function ResultsPage() {
     setTimeout(() => setToast(''), 3000)
   }
 
-  const getMapsUrl = (foodLat: number, foodLng: number) => {
-    if (!userLat || !userLng) return '#'
+  const getMapsUrl = (foodLat: number, foodLng: number): string | null => {
+    if (!userLat || !userLng) return null
     return `https://www.google.com/maps/dir/?api=1&origin=${userLat},${userLng}&destination=${foodLat},${foodLng}`
   }
 
-  const handleViewOnMap = (item: Result, index: number, url: string) => {
+  const handleViewOnMap = (item: Result, index: number, url: string | null) => {
+    if (!url) return
     if (!savedItems.has(index)) { saveExpense(item.price, item.item_name); setSavedItems((prev) => new Set(prev).add(index)); setTotalSpent((prev) => prev + item.price) }
     window.open(url, '_blank', 'noopener,noreferrer')
   }
@@ -396,7 +397,7 @@ export default function ResultsPage() {
               {/* Actions */}
               <div className="mt-4 flex gap-2">
                 <motion.button whileTap={{ scale: 0.97 }} whileHover={{ scale: 1.02 }}
-                  onClick={() => window.open(getMapsUrl(item.latitude, item.longitude), '_blank', 'noopener,noreferrer')}
+                  onClick={() => { const url = getMapsUrl(item.latitude, item.longitude); if (url) window.open(url, '_blank', 'noopener,noreferrer') }}
                   className="flex-1 py-2.5 text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 transition-all duration-200"
                   style={{ border: '1px solid var(--brand-border)', color: 'var(--brand)', background: 'transparent' }}
                   onMouseEnter={(e) => (e.currentTarget.style.background = 'rgba(250,204,21,0.08)')}

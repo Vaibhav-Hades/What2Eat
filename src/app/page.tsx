@@ -14,20 +14,22 @@ export default function AuthPage() {
   useEffect(() => {
     let redirected = false
 
-    // Single source of truth: onAuthStateChange fires INITIAL_SESSION
-    // synchronously on mount with the persisted session — no race with getSession
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
       if (redirected) return
       if (session?.user) {
         redirected = true
+        // Strip the OAuth hash fragment (#access_token=...) before navigating
+        // so Next.js router doesn't treat /# as the current route
+        if (window.location.hash) {
+          window.history.replaceState(null, '', window.location.pathname)
+        }
         router.replace('/home')
       } else {
         setLoading(false)
       }
     })
 
-    // Hard fallback: if Supabase never fires (missing env vars, network error)
-    // unblock the UI after 3 s so the user isn't stuck on a spinner
+    // Fallback: unblock UI if Supabase never fires (missing env vars, network error)
     const fallback = setTimeout(() => {
       if (!redirected) setLoading(false)
     }, 3000)
