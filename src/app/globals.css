@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* ── Brand token ── */
+:root {
+    --brand: #ffcf12;
+    --brand-hover: #ffcf12;
+    --brand-soft: #000000;
+    --brand-border: #7b7b7b;
+    --brand-glow: 0 0 20px #ffffff;
+    --bg-primary: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-hover: #ffffff;
+    --bg-input: #ffffff;
+    --text-primary: #000000;
+    --text-secondary: #000000;
+    --text-muted: #000000;
+    --border-subtle: #0000000a;
+    --shadow-card: 0 1px 3px #000000, 0 4px 16px #000000;
+    --shadow-accent: var(--brand-glow);
+}
+.dark {
+    --brand: #ffcf12;
+    --brand-hover: #ffcf12;
+    --brand-soft: #000000;
+    --brand-border: #ffcf12;
+    --brand-glow: 0 0 20px #000000;
+    --bg-primary: #000000;
+    --bg-card: #111;
+    --bg-card-hover: #ffcf12;
+    --bg-input: #000000;
+    --text-primary: #ffcf12;
+    --text-secondary: #ffffff;
+    --text-muted: #ffffff;
+    --border-subtle: #ffcf1200;
+    --shadow-card: 0 1px 3px #020201, 0 4px 16px #ffcf12;
+    --shadow-accent: var(--brand-glow);
+}
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-inter), sans-serif;
+  --font-heading: var(--font-poppins), sans-serif;
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-inter), sans-serif;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+*, *::before, *::after {
+  transition-property: background-color, border-color, color;
+  transition-duration: 0.2s;
+  transition-timing-function: ease;
+}
+
+[data-framer-motion], button, a {
+  transition-property: background-color, border-color, color, transform, box-shadow, opacity;
+}
+
