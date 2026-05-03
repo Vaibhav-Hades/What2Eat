@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, Variants } from 'framer-motion'
 import BottomNav from '@/components/BottomNav'
 import { supabase } from '@/lib/supabaseClient'
 import ThemeToggle from '@/components/ThemeToggle'
@@ -16,8 +16,8 @@ const features = [
   'Export monthly expense reports',
 ]
 
-const listVariants = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } }
-const itemVariants = { hidden: { opacity: 0, x: -8 }, visible: { opacity: 1, x: 0, transition: { duration: 0.2 } } }
+const listVariants: Variants = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } }
+const itemVariants: Variants = { hidden: { opacity: 0, x: -8 }, visible: { opacity: 1, x: 0, transition: { duration: 0.2 } } }
 
 export default function ProfilePage() {
   const [user, setUser] = useState<User | null>(null)

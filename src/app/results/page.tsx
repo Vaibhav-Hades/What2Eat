@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion, AnimatePresence, Variants } from 'framer-motion'
 import BottomNav from '@/components/BottomNav'
 import { getRecommendations } from '@/lib/recommendationEngine'
 import { supabase } from '@/lib/supabaseClient'
@@ -55,8 +55,8 @@ function InteractiveStars({ avg, userRating, onRate }: { avg: number; userRating
   )
 }
 
-const cardListVariants = { hidden: {}, visible: { transition: { staggerChildren: 0.12 } } }
-const cardVariants = { hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: 'easeOut' } } }
+const cardListVariants: Variants = { hidden: {}, visible: { transition: { staggerChildren: 0.12 } } }
+const cardVariants: Variants = { hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0, transition: { duration: 0.3, ease: 'easeOut' } } }
 
 export default function ResultsPage() {
   const router = useRouter()
