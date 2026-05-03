@@ -14,26 +14,28 @@ export default function AuthPage() {
   useEffect(() => {
     let redirected = false
 
-    // Register listener first so OAuth redirect token is parsed immediately
+    // Single source of truth: onAuthStateChange fires INITIAL_SESSION
+    // synchronously on mount with the persisted session — no race with getSession
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (session?.user && !redirected) {
+      if (redirected) return
+      if (session?.user) {
         redirected = true
-        router.push('/home')
-      } else if (!session?.user) {
-        setLoading(false)
-      }
-    })
-
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      if (session?.user && !redirected) {
-        redirected = true
-        router.push('/home')
+        router.replace('/home')
       } else {
         setLoading(false)
       }
     })
 
-    return () => listener.subscription.unsubscribe()
+    // Hard fallback: if Supabase never fires (missing env vars, network error)
+    // unblock the UI after 3 s so the user isn't stuck on a spinner
+    const fallback = setTimeout(() => {
+      if (!redirected) setLoading(false)
+    }, 3000)
+
+    return () => {
+      listener.subscription.unsubscribe()
+      clearTimeout(fallback)
+    }
   }, [router])
 
   const handleGoogleLogin = async () => {
@@ -42,7 +44,7 @@ export default function AuthPage() {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: `${window.location.origin}`,
+        redirectTo: `${window.location.origin}/`,
         queryParams: { prompt: 'select_account' },
       },
     })
